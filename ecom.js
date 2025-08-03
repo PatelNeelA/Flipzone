@@ -1,112 +1,144 @@
+// Get all major page sections
 let mainPage = document.querySelector(".main");
-let  blog = document.querySelector(".trends");
-
-let card = document.querySelector(".trend");
-let card2 = document.getElementById("trendSec");
-
-let contact =document.querySelector (".contact");
+let blog = document.querySelector(".trends");
+let trend = document.querySelector(".trend");
+let trendSec = document.getElementById("trendSec");
+let contact = document.querySelector(".contact");
 let about = document.querySelector(".about");
+let cart = document.querySelector(".cart");
+let navLinks = document.getElementById("nav-links");
+let menuIcon = document.getElementById("menu-icon");
+let newImg = document.getElementById("newImg");
+let backBtn = document.querySelector(".back");
 
-console.log(card);
+// Array of all page sections to easily manage their visibility
+const sections = [mainPage, trend, trendSec, blog, about, contact, cart];
 
-function homes(){
-    mainPage.style.display = "flex";
-    card.style.display = "block"; 
-    card2.style.display = "block"; 
-    blog.style.display = "block";
-    about.style.display ="none";
-    contact.style.display ="none";
-
-    document.getElementById("home").style.color="red";
-    document.getElementById("shop").style.color="black";
-    document.getElementById("blog").style.color="black";
-    document.getElementById("contact").style.color="black";
-    document.getElementById("about").style.color="black";
-    document.getElementById("contact").style.color="black";
-
+// Function to reset all link colors to black
+function resetNavColors() {
+  const navItems = document.querySelectorAll("#nav-links a");
+  navItems.forEach((item) => {
+    item.style.color = "black";
+  });
 }
 
-function shops(){
-    mainPage.style.display = "none";
-    blog.style.display = "none";
-    about.style.display ="none";
-    card.style.display = "block"; 
-    card2.style.display = "block"; 
-    contact.style.display ="none";
-
-    document.getElementById("shop").style.color="red";
-    document.getElementById("home").style.color="black";
-    document.getElementById("blog").style.color="black";
-    document.getElementById("contact").style.color="black";
-    document.getElementById("about").style.color="black";
-    document.getElementById("contact").style.color="black";
+// Function to hide all sections
+function hideAllSections() {
+  sections.forEach((section) => {
+    if (section) {
+      // Ensure the section exists before trying to hide it
+      section.style.display = "none";
+    }
+  });
 }
 
-function blogs(){
-    mainPage.style.display = "none";
-    card.style.display = "none"; 
-    card2.style.display = "none"; 
-    blog.style.display = "block";
-    about.style.display ="none";
-    contact.style.display ="none";
+// Function to handle navigation and styling
+function navigateTo(targetId, navLinkId) {
+  // Hide all sections first
+  hideAllSections();
 
-document.getElementById("blog").style.color="red";
-document.getElementById("home").style.color="black";
-document.getElementById("shop").style.color="black";
-document.getElementById("contact").style.color="black";
-document.getElementById("about").style.color="black";
-document.getElementById("contact").style.color="black";
+  // Show the target sections
+  switch (targetId) {
+    case "home":
+      mainPage.style.display = "flex";
+      trend.style.display = "block";
+      trendSec.style.display = "block";
+      blog.style.display = "block";
+      document.querySelector(".letter").style.display = "flex";
+      document.querySelector(".footer").style.display = "flex";
+      break;
+    case "shop":
+      trend.style.display = "block";
+      trendSec.style.display = "block";
+      document.querySelector(".letter").style.display = "flex";
+      document.querySelector(".footer").style.display = "flex";
+      break;
+    case "blog":
+      blog.style.display = "block";
+      document.querySelector(".letter").style.display = "flex";
+      document.querySelector(".footer").style.display = "flex";
+      break;
+    case "about":
+      about.style.display = "block";
+      document.querySelector(".letter").style.display = "flex";
+      document.querySelector(".footer").style.display = "flex";
+      break;
+    case "contact":
+      contact.style.display = "block";
+      document.querySelector(".letter").style.display = "flex";
+      document.querySelector(".footer").style.display = "flex";
+      break;
+    case "cart":
+      cart.style.display = "flex";
+      document.querySelector(".letter").style.display = "none";
+      document.querySelector(".footer").style.display = "none";
+      break;
+  }
+
+  // Reset all nav link colors and set the active one to red
+  resetNavColors();
+  if (navLinkId) {
+    document.getElementById(navLinkId).style.color = "red";
+  }
+
+  // Close mobile menu after navigation
+  navLinks.classList.remove("active");
 }
 
-function abouts(){
-    mainPage.style.display = "none";
-    card.style.display = "none"; 
-    card2.style.display = "none"; 
-    blog.style.display = "none";
-    about.style.display ="block";
-    contact.style.display ="none";
+// Function to handle navigation from the navbar
+function homes() {
+  navigateTo("home", "home");
+}
 
-document.getElementById("blog").style.color="black";
-document.getElementById("home").style.color="black";
-document.getElementById("shop").style.color="black";
-document.getElementById("contact").style.color="black";
-document.getElementById("about").style.color="red";
-document.getElementById("contact").style.color="black";
+function shops() {
+  navigateTo("shop", "shop");
+}
 
+function blogs() {
+  navigateTo("blog", "blog");
+}
+
+function abouts() {
+  navigateTo("about", "about");
 }
 
 function contacts() {
-    mainPage.style.display = "none";
-    card.style.display = "none"; 
-    card2.style.display = "none"; 
-    blog.style.display = "none";
-    about.style.display ="none";
-    contact.style.display ="block";
-
-document.getElementById("blog").style.color="black";
-document.getElementById("home").style.color="black";
-document.getElementById("shop").style.color="black";
-document.getElementById("contact").style.color="black";
-document.getElementById("about").style.color="black";
-document.getElementById("contact").style.color="red";
+  navigateTo("contact", "contact");
 }
 
-function show(img){
-    let newImg = document.getElementById("newImg");
-    console.log(img);
-    newImg.src=img.src;
+// Function to show the product details in the cart section
+function show(img) {
+  newImg.src = img.src;
+  // Hide main page content
+  mainPage.style.display = "none";
+  trend.style.display = "none";
+  trendSec.style.display = "none";
+  blog.style.display = "none";
+  about.style.display = "none";
+  contact.style.display = "none";
+  document.querySelector(".letter").style.display = "none";
+  document.querySelector(".footer").style.display = "none";
 
-    mainPage.style.display = "none";
-    card.style.display = "none"; 
-    card2.style.display = "none"; 
-    blog.style.display = "none";
-    about.style.display ="none";
-    contact.style.display ="none";
+  // Show the cart section
+  cart.style.display = "flex";
 
-    document.querySelector(".cart").style.display="flex"
+  // Reset nav link colors and remove active state
+  resetNavColors();
+  navLinks.classList.remove("active");
 }
 
-function addcart(){
-    alert("Added to cart");
-    location.reload()
+// Function to handle "Add to Cart"
+function addcart() {
+  alert("Item added to cart!");
+  location.reload(); // Reloads the page to go back to the default view
 }
+
+// Event listener for the "Back" button in the cart
+backBtn.addEventListener("click", () => {
+  navigateTo("home", "home"); // Navigate back to the home page
+});
+
+// Event listener for the mobile menu icon
+menuIcon.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});

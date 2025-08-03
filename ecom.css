@@ -1,297 +1,449 @@
-*{
-    margin: 0%;
-    padding: 0%;
-    font-family: 'Roboto' , sans-serif;
-}
-body{
-    background-color: #eeee;
-/*Nav  bar*/
-}
-nav{
-    display: flex;
-    justify-content: space-between;
-    background-color: #eeee;
-    padding: 17px;
-    box-shadow: 0px 2px 2px 2px rgb(179, 176, 176);
-
-}
-nav ul li{
-    list-style: none;
-}
-nav .logo{
-   margin-left: 22px;
-   font-size: 22px;
-}
-ul li a{
-    margin-inline: 22px;
-    font-size: 20px;
-}
-ul li i{
-    font-size: 20px;
-}
-ul{
-    margin-right: 45px;
-    margin-top: 7px;
-}
-ul li #home{
-    color: red;
-}
-ul li a:hover{
-    border-bottom: 2px solid black;
-    cursor: pointer;
-}
-ul li i:hover{
-    color: gray;
-    cursor: pointer;
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  box-sizing: border-box; /* Add this for better box model handling */
 }
 
-/*Main page*/
-
-.main{
-    display: flex;
-    justify-content: space-around;
-}
-.main .mainText{
-   margin-top: 100px;
-   
-}
-.mainText h1{
-    font-size: 64px;
-}
-.mainText .top{
-    color: red;
-}
-.mainText button{
-    width: 145px;
-    height: 40px;
-    background-color: red;
-    border: none;
-    font-size: 22px;
-    color: white;
-    border-radius: 10px;
-    margin-top: 24px;
-}
-.mainText p{
-    margin-top: 12px;
-}
-.mainText button:hover{
-    border: 3px solid red;
-    background-color: transparent;
-    color: red;
+body {
+  background-color: #eeee;
 }
 
- .head h1{
-    text-align: center;
-    padding: 33px;
-    margin-top: 22px;
-}
-.head span{
-    color: red;
-}
-
-/*Card*/
-.card{
-    display: flex;
-    justify-content: center;
-}
-.card .crd{
-    width: 300px;
-    height: 500px;
-    background-color: #fff;
-    margin-inline: 11px;
-    
-}
-.crd img{
-    width: 85%;
-    padding: 22px;
-    border-radius: 31px;
-}
-.crdText{
-    margin-left: 16px;
-    padding: 8px;
-}
-.crdText button{
-    width: 110px;
-    height: 33px;
-    border: none;
-    border-radius: 10px;
-    background-color: red;
-    color: white;
-    font-size: 19px;
-    margin-top: 11px;
-}
-.crdText i{
-    color:rgb(255, 149, 0)
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Vertically align items */
+  background-color: #eeee;
+  padding: 17px;
+  box-shadow: 0px 2px 2px 2px rgb(179, 176, 176);
 }
 
-/*Blog*/
-
-.blog{
-    display: flex;
-    justify-content: center;
-    width: 500px;
-    height: 300px;
-    background-color: #fff;
-    margin-inline: 11px;
-    
-}
-.blog:hover{
-    transition: 0.6s ease;
-    width: 520px;
-    height: 320px;
-}
-.blog img{
-    padding: 22px;
-    width: 85%;
+nav .logo {
+  margin-left: 22px;
+  font-size: 22px;
 }
 
-.blogText{
-    padding: 12px;
-    margin-top: 33px;
-}
-.blogText a{
-   width: 130px;
-   padding: 4px;
-   height: 18px;
-   background-color: red;
-   color: white;
-   font-size: 18px;
-   border-radius: 10px;
-   cursor: pointer;
-   outline: none;
-
-position: relative;
-top: 33px;
+#menu-icon {
+  display: none; /* Hidden by default */
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 20px;
 }
 
-/*letter*/
-
-.letter{
-    display: flex;
-    justify-content: space-between;
-    color: white;
-    padding: 43px;
-    background-color: rgb(4,4,100);
-}
-.inp{
-    display: flex;
-
-}
-.inp input{
-    width: 300px;
-    height: 33px;
-    outline: none;
-    font-size: 18px;
-    border: none;
-}
-.inp button{
-    width: 100px;
-    height: 33px;
-    background-color: red;
-    color: white;
-    border: none;
+ul {
+  display: flex;
+  list-style: none;
+  margin-right: 45px;
+  align-items: center;
 }
 
-/*footer*/
-
-.footer{
-    display: flex;
-    justify-content: center;
-    padding: 53px;
-}
-.footer .footerText{
-    margin-inline: 85px;
-}
-.footerText p{
-    margin-top: 12px;
+ul li {
+  display: flex;
+  align-items: center;
 }
 
-/*about*/
-
-.aboutus{
-    background-color:rgb(1,1,42);
-    color: white;
-    padding: 56px;
-    font-size: 22px;
+ul li a {
+  margin-inline: 22px;
+  font-size: 20px;
+  text-decoration: none;
+  color: black;
 }
 
-.me{
-    display: flex;
-    justify-content: center;
-    width: 700px;
-    background-color: #fff;
-    padding: 33px;
-    margin-left: 25%;
-    margin-top: 3%;
-    border-radius: 5px;
-}
-.me img{
-    width: 54%;
+ul li i {
+  font-size: 20px;
 }
 
-/*contact*/
-
-.contactus{
-    background-color:rgb(1,1,42);
-    color: white;
-    padding: 56px;
-    font-size: 19px;
+ul li a:hover {
+  border-bottom: 2px solid black;
+  cursor: pointer;
 }
-.contactMe{
+
+ul li i:hover {
+  color: gray;
+  cursor: pointer;
+}
+
+/* Main page */
+.main {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap; /* Allow wrapping */
+  padding: 20px;
+}
+
+.main .mainText {
+  margin-top: 100px;
+  text-align: center;
+}
+
+.mainText h1 {
+  font-size: 64px;
+}
+
+.mainText .top {
+  color: red;
+}
+
+.mainText button {
+  width: 145px;
+  height: 40px;
+  background-color: red;
+  border: none;
+  font-size: 22px;
+  color: white;
+  border-radius: 10px;
+  margin-top: 24px;
+}
+
+.mainText p {
+  margin-top: 12px;
+}
+
+.mainText button:hover {
+  border: 3px solid red;
+  background-color: transparent;
+  color: red;
+}
+
+.main img {
+  max-width: 100%;
+  height: auto;
+}
+
+.head h1 {
+  text-align: center;
+  padding: 33px;
+  margin-top: 22px;
+}
+
+.head span {
+  color: red;
+}
+
+/* Cards */
+.card {
   display: flex;
   justify-content: center;
-  width: 1000px;
-  margin-top: 5%;
+  flex-wrap: wrap; /* Allow cards to wrap */
+}
+
+.card .crd {
+  width: 300px;
+  height: auto; /* Adjust height based on content */
   background-color: #fff;
-  margin-left: 15%;
-}
-.contactMe img{
-    width: 59%;
-}
-.contactText{
-    font-family: Arial, Helvetica, sans-serif;
-    margin-top: 12px;
-    margin-left: 5%;
-}
-.contactText p{
-    margin-top: 13px;
+  margin: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
 }
 
-/*cart*/
-
-.cart{
-    display:flex;
-    justify-content: center;
-    display: none;
-}
-.cartText{
-    padding: 22px;
-    margin-top: 22px;
-}
-.cartText p{
-    margin-top: 12px;
-}
-.cartText h2{
-    margin-top: 11px;
-}
-.cartText .btn button{
-    width: 140px;
-    height: 40px;
-    background-color: red;
-    color: white;
-    border: none;
-    font-size: 22px;
-    margin-inline: 11px;
-    margin-top: 22px;
-}
-.cartText .back{
-    width: 140px;
-    height: 40px;
-    background-color: red;
-    color: white;
-    border: none;
-    font-size: 22px;
-    margin-inline: 11px;
-    margin-top: 22px; 
+.crd img {
+  width: 100%; /* Make images fill their container */
+  padding: 22px;
+  border-radius: 31px;
 }
 
+.crdText {
+  margin-left: 16px;
+  padding: 8px;
+}
+
+.crdText button {
+  width: 110px;
+  height: 33px;
+  border: none;
+  border-radius: 10px;
+  background-color: red;
+  color: white;
+  font-size: 19px;
+  margin-top: 11px;
+}
+
+.crdText i {
+  color: rgb(255, 149, 0);
+}
+
+/* Blogs */
+.blog {
+  display: flex;
+  justify-content: center;
+  width: 500px;
+  height: 300px;
+  background-color: #fff;
+  margin: 10px;
+}
+
+.blog:hover {
+  transition: 0.6s ease;
+  transform: scale(1.05); /* Use transform for a smoother effect */
+}
+
+.blog img {
+  padding: 22px;
+  width: 50%;
+  object-fit: cover;
+}
+
+.blogText {
+  padding: 12px;
+  margin-top: 33px;
+}
+
+.blogText a {
+  width: 130px;
+  padding: 4px;
+  height: 18px;
+  background-color: red;
+  color: white;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  top: 33px;
+}
+
+/* Letter */
+.letter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: white;
+  padding: 43px;
+  background-color: rgb(4, 4, 100);
+}
+
+.inp {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.inp input {
+  width: 300px;
+  height: 33px;
+  outline: none;
+  font-size: 18px;
+  border: none;
+  padding: 5px;
+}
+
+.inp button {
+  width: 100px;
+  height: 33px;
+  background-color: red;
+  color: white;
+  border: none;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 53px;
+}
+
+.footer .footerText {
+  margin: 20px;
+}
+
+.footerText p {
+  margin-top: 12px;
+}
+
+/* About */
+.aboutus {
+  background-color: rgb(1, 1, 42);
+  color: white;
+  padding: 56px;
+  font-size: 22px;
+}
+
+.me {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  background-color: #fff;
+  padding: 33px;
+  margin: 3% auto;
+  border-radius: 5px;
+}
+
+.me img {
+  width: 50%;
+  max-width: 400px;
+}
+
+/* Contact */
+.contactus {
+  background-color: rgb(1, 1, 42);
+  color: white;
+  padding: 56px;
+  font-size: 19px;
+}
+
+.contactMe {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 5% auto;
+  background-color: #fff;
+  padding: 20px;
+}
+
+.contactMe img {
+  width: 50%;
+  max-width: 400px;
+}
+
+.contactText {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-top: 12px;
+  padding: 20px;
+}
+
+.contactText p {
+  margin-top: 13px;
+}
+
+/* Cart */
+.cart {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  display: none;
+  padding: 20px;
+}
+
+.cartText {
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.cartText p {
+  margin-top: 12px;
+}
+
+.cartText h2 {
+  margin-top: 11px;
+}
+
+.cartText .btn button {
+  width: 140px;
+  height: 40px;
+  background-color: red;
+  color: white;
+  border: none;
+  font-size: 22px;
+  margin-inline: 11px;
+  margin-top: 22px;
+}
+
+.cartText .back {
+  width: 140px;
+  height: 40px;
+  background-color: red;
+  color: white;
+  border: none;
+  font-size: 22px;
+  margin-inline: 11px;
+  margin-top: 22px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1024px) {
+  .mainText h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  #menu-icon {
+    display: block; /* Show menu icon */
+    position: absolute;
+    right: 20px;
+    top: 20px;
+  }
+
+  #nav-links {
+    display: none; /* Hide nav links by default */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background-color: #eeee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 60px;
+    left: 0;
+    z-index: 1000;
+  }
+
+  #nav-links.active {
+    display: flex; /* Show nav links when 'active' class is added */
+  }
+
+  nav ul li {
+    flex-direction: column;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  nav ul li a, nav ul li i {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .main, .letter, .footer, .about .me, .contact .contactMe {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .main img, .me img, .contactMe img {
+    width: 90%;
+    margin-bottom: 20px;
+  }
+
+  .mainText {
+    margin-top: 20px;
+  }
+
+  .mainText h1 {
+    font-size: 36px;
+  }
+
+  .card .crd, .blog {
+    width: 90%;
+    max-width: none;
+  }
+
+  .blog {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .blog img {
+    width: 100%;
+  }
+
+  .inp {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .inp input, .inp button {
+    width: 90%;
+    margin-top: 10px;
+  }
+
+  .footer .footerText {
+    margin: 10px 0;
+  }
+}
